@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人声音品牌门户</title>
+<style>
+:root { 
+    --main-blue: #1a5f7a; 
+    --accent-blue: #0077cc; 
+    --bg-gray: #f4f7f9; 
+    --text-dark: #333;
+}
+
+* { box-sizing: border-box; }
+body { 
+    font-family: 'PingFang SC','Microsoft YaHei',sans-serif; 
+    margin: 0; 
+    background: var(--bg-gray); 
+    scroll-behavior: smooth; 
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* 顶部导航栏 */
+.nav-bar {
+    position: fixed; top: 0; width: 100%; height: 60px;
+    background: rgba(255,255,255,0.98); 
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000;
+}
+.nav-bar a { 
+    text-decoration: none; color: var(--text-dark); 
+    margin: 0 12px; font-weight: bold; font-size: 14px; 
+    transition: 0.3s; 
+}
+.nav-bar a:hover { color: var(--accent-blue); }
+
+/* Hero Section 背景 */
+.hero-section {
+    margin-top: 60px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+
+    /* 背景图和遮罩 */
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('hero.jpg');
+    background-repeat: no-repeat;
+    background-size: cover; /* 保持长方形比例铺满容器 */
+    background-position: 50% 31%; /* 水平/垂直偏移，按滑块调的效果 */
+}
+
+.avatar-box {
+    width: 130px; height: 130px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.6); overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3); margin-bottom: 20px;
+    background: #eee;
+}
+.avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 布局容器 */
+.container { max-width: 1000px; margin: -50px auto 50px; padding: 0 20px; position: relative; z-index: 10; }
+.card { background: white; border-radius: 15px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px; }
+.section-title { color: var(--main-blue); border-left: 6px solid var(--accent-blue); padding-left: 15px; margin-bottom: 25px; font-size: 1.5em; }
+
+/* 栅格 */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+/* 通用条目卡片 */
+.item-box { border: 1px solid #eee; border-radius: 12px; padding: 20px; transition: 0.3s; background: #fff; text-decoration: none; color: inherit; }
+.item-box:hover { transform: translateY(-3px); border-color: var(--accent-blue); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+/* 按钮 */
+.btn-group { display: flex; gap: 10px; margin-top: 15px; }
+.btn { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; font-size: 13px; text-decoration: none; font-weight: bold; transition: 0.2s; }
+.btn-blue { background: var(--accent-blue); color: white !important; }
+.btn-outline { border: 1px solid var(--accent-blue); color: var(--accent-blue) !important; }
+
+/* 封面卡片 */
+.cover-card {
+    border-radius: 12px; overflow: hidden; position: relative; height: 200px;
+    display: flex; flex-direction: column; justify-content: flex-end; color: white; text-decoration: none;
+    background: #333;
+}
+.cover-bg { position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; z-index: 1; opacity: 0.7; }
+.cover-content { position: relative; z-index: 2; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); }
+
+.tag { display: inline-block; padding: 2px 8px; background: #e1f0ff; color: var(--accent-blue); font-size: 11px; border-radius: 4px; margin-bottom: 8px; font-weight: bold; }
+
+/* 有声演播作品 */
+.audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.audio-card { display: flex; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
+.audio-cover { width: 110px; object-fit: cover; }
+.audio-info { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.audio-tag { font-size: 0.75em; color: #fff; background: var(--accent-blue); padding: 2px 8px; border-radius: 20px; display: inline-block; margin-bottom: 6px; }
+
+/* 查看更多按钮 */
+.more-works { text-align: center; margin-top: 30px; }
+.more-works a {
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-size: 0.9em;
+    text-decoration: none;
+    color: var(--accent-blue);
+    border: 1.5px solid var(--accent-blue);
+    transition: 0.3s;
+    background: #fff;
+}
+.more-works a:hover { background: var(--accent-blue); color: #fff; transform: translateY(-2px); }
+
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <a href="#about">关于我</a>
+    <a href="#works">作品</a>
+    <a href="#podcast">播客</a>
+    <a href="#studio">剧社</a>
+    <a href="#contact">联系方式</a>
+</div>
+
+<div class="hero-section">
+    <div class="avatar-box"><img src="me.jpg" alt="头像"></div>
+    <h1 style="margin:0; font-size:2.5em;">狡猾浣熊</h1>
+    <p style="font-size:1.1em; opacity:0.9;">用声音诠释灵魂 · 剧社主理人</p>
+</div>
+
+<div class="container">
+    <section id="about" class="card">
+        <div class="section-title">关于我</div>
+        <p>这里填写你的个人简介，例如：深耕有声行业多年，拥有独特的声音辨识度，致力于声音艺术的多元化探索。</p>
+    </section>
+
+    <section id="works" class="card">
+        <div class="section-title">🎙️ 作品集（精选）</div>
+        <div class="grid">
+            <div class="item-box">
+                <span class="tag">实体出版物</span>
+                <strong>《某某书名》</strong>
+                <p>负责全书有声版录制 / XXX出版社</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-blue">试听片段</a>
+                    <a href="#" class="btn btn-outline">购买书籍</a>
+                </div>
+            </div>
+            <div class="item-box">
+                <span class="tag">商业配音</span>
+                <strong>品牌广告 / 宣传片</strong>
+                <p>声线：质感、沉浸、叙事</p>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-blue">点击播放</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="audio" class="card">
+        <div class="section-title">🎧 有声演播作品（按类型）</div>
+
+        <h3 style="margin:30px 0 15px; color:#1a5f7a;">💗 女频演播</h3>
+        <p style="font-size:13px; color:#666; margin-bottom:15px;">情绪驱动 · 亲密感 · 第一人称代入（适合言情 / 成长 / 都市题材）</p>
+        <div class="audio-grid">
+            <div class="audio-card">
+                <img src="audio_nf_1.jpg" class="audio-cover">
+                <div class="audio-info">
+                    <span class="audio-tag">女频小说</span>
+                    <strong>《作品名称》</strong>
+                    <p style="font-size:12px; color:#888;">平台：喜马拉雅</p>
+                    <p style="font-size:13px; flex:1;">第一人称演播，情绪贴近、呼吸感强，负责全本。</p>
+                    <a href="#" class="btn btn-blue">🎧 试听</a>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin:40px 0 15px; color:#1a5f7a;">🕯 悬疑 / 剧情向</h3>
+        <p style="font-size:13px; color:#666; margin-bottom:15px;">节奏控制 · 氛围营造 · 长线叙事（适合悬疑 / 推理 / 剧情流）</p>
+        <div class="audio-grid">
+            <div class="audio-card">
+                <img src="audio_xy_1.jpg" class="audio-cover">
+                <div class="audio-info">
+                    <span class="audio-tag">悬疑演播</span>
+                    <strong>《作品名称》</strong>
+                    <p style="font-size:12px; color:#888;">平台：网易云音乐</p>
+                    <p style="font-size:13px; flex:1;">多节奏变化处理，低音区控制，偏冷静叙事。</p>
+                    <a href="#" class="btn btn-outline">🎧 试听</a>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin:40px 0 15px; color:#1a5f7a;">🎙 旁白 / 纪录片</h3>
+        <p style="font-size:13px; color:#666; margin-bottom:15px;">信息承载 · 稳定输出 · 商业安全（适合纪录片 / 品宣 / 知识内容）</p>
+        <div class="audio-grid">
+            <div class="audio-card">
+                <img src="audio_bb_1.jpg" class="audio-cover">
+                <div class="audio-info">
+                    <span class="audio-tag">旁白</span>
+                    <strong>《作品名称》</strong>
+                    <p style="font-size:12px; color:#888;">类型：纪录片旁白</p>
+                    <p style="font-size:13px; flex:1;">中性稳态声线，信息清晰，适合长时间聆听。</p>
+                    <a href="#" class="btn btn-blue">🎧 试听</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="more-works">
+            <a href="#more-audio">查看更多有声演播作品 →</a>
+        </div>
+    </section>
+
+    <section id="podcast" class="card">
+        <div class="section-title">📱 播客视频 & 荣誉</div>
+        <div class="grid">
+            <a href="#" class="cover-card">
+                <img src="video_bg1.jpg" class="cover-bg">
+                <div class="cover-content"><strong>抖音/视频精选</strong><p style="font-size:12px; margin:0;">短视频配音展示</p></div>
+            </a>
+            <div class="item-box" style="background:#fdfdfd;">
+                <span class="tag">荣誉奖项</span>
+                <strong>2024 有声大赛一等奖</strong>
+                <p style="font-size:13px; color:#666;">比赛现场合照及获奖展示</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="studio" class="card">
+        <div class="section-title">🎭 剧社运营</div>
+        <div class="grid">
+            <a href="#" class="cover-card">
+                <img src="moudou.jpg" class="cover-bg">
+                <div class="cover-content"><strong>魔都有戏 (线下)</strong><p style="font-size:12px; margin:0;">线下舞台剧、配音秀品牌</p></div>
+            </a>
+            <a href="#" class="cover-card">
+                <img src="raccoon.jpg" class="cover-bg">
+                <div class="cover-content"><strong>浣熊社 (线上)</strong><p style="font-size:12px; margin:0;">精品有声剧创作社团</p></div>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="card" style="text-align: center; background: linear-gradient(to bottom,#fff,#eef2f7);">
+        <div class="section-title" style="border:none; padding:0;">合作咨询</div>
+        <p style="font-size:1.1em; font-weight:bold; color: var(--main-blue);">微信：YourID | 邮箱：YourEmail@xxx.com</p>
+        <p style="font-size:12px; color:#999;">欢迎扫码或邮件咨询，期待与您的声音合作</p>
+    </section>
+
+</div>
+</body>
+</html>
